@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070a10">
+  <title>404 — Nothing lives here | cr1t.dev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--primary"></div>
+    <div class="bg-glow bg-glow--secondary"></div>
+    <div class="bg-pointer" id="pointer-glow"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <main class="shell" role="main">
+    <div class="card">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+
+      <div class="status-row">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-label">HTTP 404</span>
+        <span class="status-sep" aria-hidden="true">/</span>
+        <span class="status-code">NOT_FOUND</span>
+      </div>
+
+      <h1 class="code" id="error-code" data-text="404">404</h1>
+
+      <h2 class="headline">Oops! Nothing lives here.</h2>
+      <p class="subcopy">
+        The subdomain or page you're looking for doesn't exist on this server.
+      </p>
+
+      <div class="actions">
+        <a class="btn-home" href="https://cr1t.dev">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Return to cr1t.dev</span>
+        </a>
+      </div>
+
+      <div class="host-meta" id="host-meta" hidden>
+        <span class="host-key">host</span>
+        <code class="host-value" id="host-value"></code>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
