@@ -1,7 +1,15 @@
-.env
-.env.*
+# OS files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editors
 .vscode/
 .idea/
+
+# Logs
 *.log
+
+# Local environment files
+.env
+.env.*

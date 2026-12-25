@@ -1,70 +1,50 @@
 (() => {
-  "use strict";
+  const address = document.getElementById("requested-address");
+  const host = document.getElementById("current-host");
+  const copyButton = document.getElementById("copy-address");
+  const backButton = document.getElementById("go-back");
+  const hintButton = document.getElementById("hint-button");
+  const hint = document.getElementById("hint");
+  const toast = document.getElementById("toast");
 
-  // Safely display the requested hostname via textContent (no HTML injection).
-  const hostMeta = document.getElementById("host-meta");
-  const hostValue = document.getElementById("host-value");
-  const hostname = window.location.hostname;
+  const currentUrl = window.location.href;
+  address.textContent = `${window.location.host}${window.location.pathname}`;
+  host.textContent = window.location.hostname.toUpperCase();
 
-  if (hostMeta && hostValue && hostname) {
-    hostValue.textContent = hostname;
-    hostValue.title = hostname;
-    hostMeta.hidden = false;
+  let toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
   }
 
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReducedMotion) return;
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      showToast("Address copied. The moth says thanks!");
+    } catch {
+      showToast("Couldn't copy automatically — you can copy the address from your browser bar.");
+    }
+  });
 
-  // Subtle pointer-following ambient glow on devices with a fine pointer.
-  const pointerGlow = document.getElementById("pointer-glow");
-  const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+  backButton.addEventListener("click", () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      showToast("No earlier page to return to. You're at the start of this little adventure.");
+    }
+  });
 
-  if (pointerGlow && hasFinePointer) {
-    let rafId = null;
-    let targetX = 0;
-    let targetY = 0;
-
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        targetX = event.clientX;
-        targetY = event.clientY;
-        pointerGlow.style.opacity = "1";
-
-        if (rafId === null) {
-          rafId = window.requestAnimationFrame(() => {
-            pointerGlow.style.transform = `translate3d(${targetX - 180}px, ${targetY - 180}px, 0)`;
-            rafId = null;
-          });
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener("pointerleave", () => {
-      pointerGlow.style.opacity = "0";
-    });
-  }
-
-  // Occasional, restrained glitch pulse on the 404 heading.
-  const errorCode = document.getElementById("error-code");
-  if (errorCode) {
-    const triggerGlitch = () => {
-      if (document.hidden) return;
-      errorCode.classList.remove("is-glitching");
-      void errorCode.offsetWidth;
-      errorCode.classList.add("is-glitching");
-    };
-
-    const scheduleNext = () => {
-      const delay = 4200 + Math.random() * 4800;
-      window.setTimeout(() => {
-        triggerGlitch();
-        scheduleNext();
-      }, delay);
-    };
-
-    window.setTimeout(triggerGlitch, 1200);
-    scheduleNext();
-  }
+  const hints = [
+    "A tiny typo can send a perfectly good URL on a very strange adventure.",
+    "Check the subdomain spelling — even moths mix up their directions sometimes.",
+    "If someone gave you this link, it might have moved. Ask them for a fresh one.",
+    "This address doesn't have a page behind it (at least, not right now)."
+  ];
+  let hintIndex = 0;
+  hintButton.addEventListener("click", () => {
+    hint.textContent = hints[hintIndex];
+    hintIndex = (hintIndex + 1) % hints.length;
+  });
 })();

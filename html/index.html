@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f1fa" />
+    <meta
+      name="description"
+      content="A little wrong turn. This page couldn't be found."
+    />
+    <title>Lost a little — cr1t.dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="https://cr1t.dev" aria-label="cr1t.dev">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>cr1t<span class="brand-muted">.dev</span></span>
+        </a>
+        <div class="top-note">
+          <span class="live-dot"></span> YOU'VE FOUND A QUIET CORNER
+        </div>
+      </header>
+
+      <section class="content" aria-labelledby="headline">
+        <div
+          class="art"
+          aria-label="A tiny moth carrying a letter, floating among stars"
+        >
+          <div class="moon-halo"></div>
+          <div class="moon"><span></span></div>
+          <span class="star star-one">✦</span>
+          <span class="star star-two">✧</span>
+          <span class="star star-three">·</span>
+          <span class="star star-four">✳</span>
+          <span class="twinkle twinkle-one"></span>
+          <span class="twinkle twinkle-two"></span>
+          <span class="twinkle twinkle-three"></span>
+          <svg
+            class="flight-path"
+            viewBox="0 0 420 330"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M45 250 C 85 205, 65 130, 145 145 S 230 230, 286 155 S 340 95, 380 115"
+              stroke="#c4b3df"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-dasharray="3 8"
+            />
+          </svg>
+          <div class="moth">
+            <div class="wing wing-left"><span></span></div>
+            <div class="wing wing-right"><span></span></div>
+            <div class="moth-body">
+              <div class="moth-head">
+                <i class="eye eye-left"></i><i class="eye eye-right"></i>
+                <i class="blush blush-left"></i
+                ><i class="blush blush-right"></i>
+              </div>
+              <div class="body-segment"></div>
+            </div>
+            <div class="antenna antenna-left"></div>
+            <div class="antenna antenna-right"></div>
+            <div class="scarf"></div>
+            <div class="letter"><span>?</span></div>
+          </div>
+          <div class="tiny-cloud cloud-left"></div>
+          <div class="tiny-cloud cloud-right"></div>
+          <div class="floating-note">just passing through</div>
+        </div>
+
+        <div class="message">
+          <p class="eyebrow">
+            <span class="eyebrow-number">404</span
+            ><span class="eyebrow-rule"></span> WRONG TURN, LITTLE FRIEND
+          </p>
+          <h1 id="headline">
+            Oh, crumbs.<br /><span>You're a little lost.</span>
+          </h1>
+          <p class="description">
+            This corner of the internet doesn't seem to exist. Our tiny
+            night-shift moth checked the map twice, but there's nothing here.
+          </p>
+
+          <div class="where-card">
+            <span class="where-icon" aria-hidden="true">⌁</span>
+            <div class="where-copy">
+              <span class="where-label">THE ADDRESS YOU FOLLOWED</span>
+              <span class="where-address" id="requested-address"
+                >Looking up this little detour…</span
+              >
+            </div>
+            <button
+              class="copy-button"
+              id="copy-address"
+              type="button"
+              aria-label="Copy this address"
+              title="Copy address"
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="7" y="6" width="9" height="11" rx="2"></rect>
+                <path
+                  d="M12.5 6V4.8A1.8 1.8 0 0 0 10.7 3H5.8A1.8 1.8 0 0 0 4 4.8v7.4A1.8 1.8 0 0 0 5.8 14H7"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" id="go-back" type="button">
+              <span class="button-icon" aria-hidden="true">↶</span>
+              <span>Let's turn back</span>
+            </button>
+            <button class="text-button" id="hint-button" type="button">
+              Need a tiny hint? <span aria-hidden="true">✦</span>
+            </button>
+          </div>
+          <p class="hint" id="hint" aria-live="polite"></p>
+          <p class="reassurance">
+            <span>✳</span> No map required. Getting lost is part of the
+            adventure.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>MADE OF PIXELS & A LITTLE BIT OF MAGIC</span>
+        <span>YOU'RE ON <strong id="current-host">CR1T.DEV</strong></span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
